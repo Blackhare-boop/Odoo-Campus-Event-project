@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_real_estate_user,real.estate user access,real.estate,base.group_user,r,
+access_real_estate_manager,real.estate manager access,real.estate,estate.estate_manager,crud,
+access_estate_property_type_user,estate.property.type user access,estate.property.type,base.group_user,r,
+access_estate_property_type_manager,estate.property.type manager access,estate.property.type,estate.estate_manager,crud,
+access_estate_property_offer_user,estate.property.offer user access,estate.property.offer,base.group_user,r,
+access_estate_property_offer_manager,estate.property.offer manager access,estate.property.offer,estate.estate_manager,crud,
+access_estate_property_tag_user,estate.property.tag user access,estate.property.tag,base.group_user,r,
+access_estate_property_tag_manager,estate.property.tag manager access,estate.property.tag,estate.estate_manager,crud,

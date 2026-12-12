@@ -1,0 +1,36 @@
+<odoo>
+    <record id="action_campus_event" model="ir.actions.act_window">
+        <field name="name">Events</field>
+        <field name="res_model">campus.event</field>
+        <field name="view_mode">list,kanban,calendar,form</field>
+    </record>
+
+    <record id="action_campus_event_registration" model="ir.actions.act_window">
+        <field name="name">Registrations</field>
+        <field name="res_model">campus.event.registration</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_campus_club" model="ir.actions.act_window">
+        <field name="name">Clubs</field>
+        <field name="res_model">campus.club</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_campus_event_tag" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">campus.event.tag</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_campus_event_root" name="Campus Events" sequence="20">
+        <menuitem id="menu_campus_event" name="Events" action="action_campus_event" sequence="10"/>
+        <menuitem id="menu_campus_registration" name="Registrations"
+                  action="action_campus_event_registration" sequence="20"/>
+        <menuitem id="menu_campus_config" name="Configuration" sequence="90"
+                  groups="campus_event.event_manager">
+            <menuitem id="menu_campus_club" name="Clubs" action="action_campus_club" sequence="10"/>
+            <menuitem id="menu_campus_tag" name="Tags" action="action_campus_event_tag" sequence="20"/>
+        </menuitem>
+    </menuitem>
+</odoo>

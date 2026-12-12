@@ -1,0 +1,180 @@
+<odoo>
+    <record id="view_campus_event_list" model="ir.ui.view">
+        <field name="name">campus.event.list</field>
+        <field name="model">campus.event</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="club_id"/>
+                <field name="date_start"/>
+                <field name="location"/>
+                <field name="capacity"/>
+                <field name="seats_taken"/>
+                <field name="seats_left"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_campus_event_form" model="ir.ui.view">
+        <field name="name">campus.event.form</field>
+        <field name="model">campus.event</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" string="Open Registration" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" string="Close Registration" type="object"
+                            invisible="state != 'open'"/>
+                    <button name="action_done" string="Mark as Done" type="object"
+                            invisible="state not in ('open', 'closed')"/>
+                    <button name="action_cancel" string="Cancel Event" type="object"
+                            invisible="state in ('done', 'canceled')"/>
+                    <field name="state" widget="statusbar" readonly="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Event name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="club_id"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="capacity"/>
+                            <field name="seats_taken"/>
+                            <field name="seats_left"/>
+                            <field name="is_full"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" placeholder="Event description..."/>
+                        </page>
+                        <page string="Registrations">
+                            <field name="registration_ids">
+                                <list>
+                                    <field name="student_id"/>
+                                    <field name="registration_date"/>
+                                    <field name="state"/>
+                                    <button name="action_confirm" type="object"
+                                            icon="fa-check" title="Confirm"/>
+                                    <button name="action_attend" type="object"
+                                            icon="fa-user-check" title="Check In"/>
+                                    <button name="action_cancel" type="object"
+                                            icon="fa-times" title="Cancel"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Statistics">
+                            <group>
+                                <field name="attendance_rate"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_campus_event_kanban" model="ir.ui.view">
+        <field name="name">campus.event.kanban</field>
+        <field name="model">campus.event</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="club_id"/>
+                <field name="date_start"/>
+                <field name="seats_left"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex flex-column">
+                            <strong><field name="name"/></strong>
+                            <span><field name="club_id"/></span>
+                            <span><field name="date_start"/></span>
+                            <span>Seats left: <field name="seats_left"/></span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_campus_event_calendar" model="ir.ui.view">
+        <field name="name">campus.event.calendar</field>
+        <field name="model">campus.event</field>
+        <field name="arch" type="xml">
+            <calendar string="Campus Events" date_start="date_start" date_stop="date_end"
+                      color="club_id" mode="month">
+                <field name="name"/>
+                <field name="club_id"/>
+                <field name="location"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_campus_event_search" model="ir.ui.view">
+        <field name="name">campus.event.search</field>
+        <field name="model">campus.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="club_id"/>
+                <field name="tag_ids"/>
+                <filter name="filter_open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter name="group_by_club" string="Club" context="{'group_by': 'club_id'}"/>
+                <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_campus_event_registration_list" model="ir.ui.view">
+        <field name="name">campus.event.registration.list</field>
+        <field name="model">campus.event.registration</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="event_id"/>
+                <field name="student_id"/>
+                <field name="registration_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_campus_event_registration_form" model="ir.ui.view">
+        <field name="name">campus.event.registration.form</field>
+        <field name="model">campus.event.registration</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"
+                            class="btn-primary"
+                            invisible="state in ('confirmed', 'attended')"/>
+                    <button name="action_attend" string="Check In" type="object"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('canceled', 'attended')"/>
+                    <field name="state" widget="statusbar" readonly="1"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="event_id"/>
+                            <field name="student_id"/>
+                            <field name="registration_date"/>
+                        </group>
+                        <group>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,6 @@
+<odoo>
+    <record id="event_manager" model="res.groups">
+        <field name="name">Event Manager</field>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

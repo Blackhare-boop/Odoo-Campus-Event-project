@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_campus_event_user,campus.event user access,campus.event,base.group_user,r,
+access_campus_event_manager,campus.event manager access,campus.event,campus_event.event_manager,crud,
+access_campus_registration_user,campus.event.registration user access,campus.event.registration,base.group_user,r,
+access_campus_registration_manager,campus.event.registration manager access,campus.event.registration,campus_event.event_manager,crud,
+access_campus_club_user,campus.club user access,campus.club,base.group_user,r,
+access_campus_club_manager,campus.club manager access,campus.club,campus_event.event_manager,crud,
+access_campus_event_tag_user,campus.event.tag user access,campus.event.tag,base.group_user,r,
+access_campus_event_tag_manager,campus.event.tag manager access,campus.event.tag,campus_event.event_manager,crud,

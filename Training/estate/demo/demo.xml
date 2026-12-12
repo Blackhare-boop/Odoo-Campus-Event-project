@@ -1,0 +1,151 @@
+<odoo>
+    <data>
+        <record id="house_1" model="real.estate">
+            <field name="name">House Number 1</field>
+            <field name="price">1000000</field>
+        </record>
+        <record id="house_2" model="real.estate">
+            <field name="name">House Number 2</field>
+            <field name="state">new</field>
+            <field name="postcode">75001</field>
+            <field name="date_availability">2027-01-15</field>
+            <field name="expected_price">500000</field>
+            <field name="price">520000</field>
+        </record>
+        <record id="house_3" model="real.estate">
+            <field name="name">House Number 3</field>
+            <field name="state">received</field>
+            <field name="postcode">75001</field>
+            <field name="date_availability">2027-03-01</field>
+            <field name="expected_price">650000</field>
+            <field name="price">640000</field>
+        </record>
+        <record id="house_4" model="real.estate">
+            <field name="name">House Number 4</field>
+            <field name="state">accepted</field>
+            <field name="postcode">69000</field>
+            <field name="date_availability">2027-05-20</field>
+            <field name="expected_price">720000</field>
+            <field name="price">710000</field>
+        </record>
+        <record id="house_5" model="real.estate">
+            <field name="name">House Number 5</field>
+            <field name="state">sold</field>
+            <field name="postcode">69000</field>
+            <field name="date_availability">2026-12-01</field>
+            <field name="expected_price">480000</field>
+            <field name="selling_price">470000</field>
+            <field name="price">475000</field>
+        </record>
+        <record id="house_6" model="real.estate">
+            <field name="name">House Number 6</field>
+            <field name="state">canceled</field>
+            <field name="postcode">13000</field>
+            <field name="date_availability">2027-09-10</field>
+            <field name="expected_price">390000</field>
+            <field name="price">400000</field>
+        </record>
+        <record id="house_7" model="real.estate">
+            <field name="name">House Number 7</field>
+            <field name="state">new</field>
+            <field name="postcode">75002</field>
+            <field name="date_availability">2027-02-10</field>
+            <field name="expected_price">610000</field>
+            <field name="price">630000</field>
+        </record>
+        <record id="house_8" model="real.estate">
+            <field name="name">House Number 8</field>
+            <field name="state">received</field>
+            <field name="postcode">31000</field>
+            <field name="date_availability">2027-04-18</field>
+            <field name="expected_price">530000</field>
+            <field name="price">525000</field>
+        </record>
+        <record id="house_9" model="real.estate">
+            <field name="name">House Number 9</field>
+            <field name="state">accepted</field>
+            <field name="postcode">69000</field>
+            <field name="date_availability">2027-06-30</field>
+            <field name="expected_price">800000</field>
+            <field name="price">790000</field>
+        </record>
+        <record id="house_10" model="real.estate">
+            <field name="name">House Number 10</field>
+            <field name="state">new</field>
+            <field name="postcode">31000</field>
+            <field name="date_availability">2027-08-05</field>
+            <field name="expected_price">450000</field>
+            <field name="price">460000</field>
+        </record>
+
+        <record id="type_apartment" model="estate.property.type">
+            <field name="name">Apartment</field>
+        </record>
+        <record id="type_house" model="estate.property.type">
+            <field name="name">House</field>
+        </record>
+        <record id="type_villa" model="estate.property.type">
+            <field name="name">Villa</field>
+        </record>
+
+        <record id="house_11" model="real.estate">
+            <field name="name">House Number 11</field>
+            <field name="property_type_id" ref="type_apartment"/>
+            <field name="state">new</field>
+            <field name="postcode">75002</field>
+            <field name="date_availability">2027-10-01</field>
+            <field name="expected_price">490000</field>
+            <field name="price">505000</field>
+        </record>
+        <record id="house_12" model="real.estate">
+            <field name="name">House Number 12</field>
+            <field name="property_type_id" ref="type_villa"/>
+            <field name="state">received</field>
+            <field name="postcode">69000</field>
+            <field name="date_availability">2028-01-20</field>
+            <field name="expected_price">950000</field>
+            <field name="price">940000</field>
+        </record>
+
+        <record id="offer_1" model="estate.property.offer">
+            <field name="property_id" ref="house_11"/>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="price">500000</field>
+            <field name="status">accepted</field>
+        </record>
+        <record id="offer_2" model="estate.property.offer">
+            <field name="property_id" ref="house_11"/>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="price">495000</field>
+        </record>
+        <record id="offer_3" model="estate.property.offer">
+            <field name="property_id" ref="house_12"/>
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="price">900000</field>
+            <field name="status">refused</field>
+        </record>
+
+        <record id="tag_garden" model="estate.property.tag">
+            <field name="name">Garden</field>
+        </record>
+        <record id="tag_garage" model="estate.property.tag">
+            <field name="name">Garage</field>
+        </record>
+        <record id="tag_pool" model="estate.property.tag">
+            <field name="name">Pool</field>
+        </record>
+        <record id="tag_renovated" model="estate.property.tag">
+            <field name="name">Renovated</field>
+        </record>
+
+        <record id="house_13" model="real.estate">
+            <field name="name">House Number 13</field>
+            <field name="state">new</field>
+            <field name="postcode">75001</field>
+            <field name="date_availability">2028-03-15</field>
+            <field name="expected_price">560000</field>
+            <field name="price">575000</field>
+            <field name="tag_ids" eval="[(6, 0, [ref('tag_garden'), ref('tag_garage')])]"/>
+        </record>
+    </data>
+</odoo>
